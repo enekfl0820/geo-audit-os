@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free AI Visibility Check (GEO Audit) — can ChatGPT, Claude and Perplexity read your site?</title>
+<meta name="description" content="Run a free technical AI-visibility audit in 10 seconds. Checks GPTBot, ClaudeBot, PerplexityBot and Google-Extended access, llms.txt, Schema.org JSON-LD, entity clarity and citation readiness. No signup, no API key.">
+<meta name="theme-color" content="#0f3d2b">
+<link rel="canonical" href="https://geo-audit-os.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://geo-audit-os.vercel.app/">
+<meta property="og:site_name" content="GEO Audit OS">
+<meta property="og:title" content="Free AI Visibility Check — is your site invisible to AI answer engines?">
+<meta property="og:description" content="A live 32-point technical audit of what AI crawlers can reach and quote. Free, no signup. Scores 0–100 with a 90-day fix roadmap.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free AI Visibility Check — GEO Audit">
+<meta name="twitter:description" content="Check GPTBot/ClaudeBot/PerplexityBot access, llms.txt, JSON-LD, entity clarity and citation readiness in 10 seconds.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3d2b'/%3E%3Cpath d='M18 40 L28 22 L36 34 L46 18' stroke='%237ee2a8' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0f1713; --soft:#4c5a52; --muted:#7d8a82; --line:#e2e5e0; --line-2:#cdd4cd;
+    --paper:#f8f7f3; --card:#ffffff; --accent:#16794f; --accent-dark:#0f3d2b; --accent-soft:#e8f3ec;
+    --warn:#b7791f; --bad:#b03a2e; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --shadow:0 1px 2px rgba(16,24,19,.04), 0 12px 32px rgba(16,24,19,.06);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink); line-height:1.6;
+    font-family:Inter,"Helvetica Neue",Arial,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent-dark)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header.top{position:sticky;top:0;z-index:20;background:rgba(248,247,243,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+  .mark{width:34px;height:34px;border-radius:10px;background:var(--accent-dark);display:grid;place-items:center}
+  .mark svg{width:22px;height:22px}
+  .brand b{font-size:15px;letter-spacing:-.01em}
+  .brand span{display:block;font-size:11px;color:var(--muted);letter-spacing:.02em}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px 18px;
+    font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .12s ease, background .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:#12643f}
+  .btn-dark{background:var(--accent-dark);color:#fff}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line-2)}
+  .btn-sm{padding:8px 13px;font-size:13px;border-radius:10px}
+  .hero{padding:58px 0 26px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:6px 11px;border-radius:999px}
+  h1{font-size:clamp(32px,5vw,54px);line-height:1.06;letter-spacing:-.03em;margin:18px 0 14px;max-width:16ch}
+  .lede{font-size:clamp(16px,2vw,19px);color:var(--soft);max-width:60ch;margin:0 0 26px}
+  form.check{display:flex;gap:10px;max-width:640px}
+  .field{flex:1;display:flex;align-items:center;background:#fff;border:1px solid var(--line-2);border-radius:14px;padding:0 14px;box-shadow:var(--shadow);transition:border .15s}
+  .field:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px rgba(22,121,79,.12)}
+  .field .scheme{font-family:var(--mono);font-size:13px;color:var(--muted);margin-right:2px}
+  input[type=text]{flex:1;border:0;outline:0;background:transparent;padding:15px 4px;font-size:16px;font-family:inherit;color:inherit;min-width:0}
+  .hint{font-size:13px;color:var(--muted);margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px}
+  .hint span::before{content:"·";margin-right:6px;color:var(--line-2)}
+  .hint span:first-child::before{content:"";margin:0}
+  .examples{margin-top:10px;font-size:13px;color:var(--muted)}
+  .examples button{background:none;border:0;padding:0;margin-right:10px;color:var(--accent-dark);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+  /* results */
+  #result{display:none;padding:8px 0 10px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+  .panel-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+  .score-wrap{display:flex;align-items:center;gap:18px}
+  .ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%), #eceee9 0);flex:0 0 96px}
+  .ring i{width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:26px;font-weight:800;letter-spacing:-.02em}
+  .score-copy h2{margin:0;font-size:22px;letter-spacing:-.02em}
+  .score-copy p{margin:4px 0 0;color:var(--soft);font-size:14px}
+  .domain-chip{font-family:var(--mono);font-size:13px;background:#f2f4f0;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+  .bars{margin:24px 0 6px;display:grid;gap:10px}
+  .bar-row{display:grid;grid-template-columns:200px 1fr 66px;gap:12px;align-items:center;font-size:14px}
+  .bar-row .label{font-weight:600}
+  .track{height:9px;background:#eef0eb;border-radius:6px;overflow:hidden}
+  .track i{display:block;height:100%;border-radius:6px;background:var(--accent)}
+  .bar-row .num{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft);font-family:var(--mono);font-size:12.5px}
+  .kpis{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .kpi{border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:104px}
+  .kpi b{display:block;font-size:20px;letter-spacing:-.02em}
+  .kpi span{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  h3.sec{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:26px 0 12px}
+  ol.fixes{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+  ol.fixes li{display:grid;grid-template-columns:26px 1fr auto;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+  ol.fixes li:first-child{border-top:0}
+  ol.fixes .n{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent-dark);display:grid;place-items:center;font-size:12px;font-weight:800}
+  ol.fixes b{display:block;font-size:14.5px}
+  ol.fixes span{font-size:13.5px;color:var(--soft)}
+  ol.fixes .pts{font-family:var(--mono);font-size:13px;color:var(--accent-dark);font-weight:700}
+  .report-tools{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 10px;align-items:center}
+  .report-frame-wrap{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f2f3ef}
+  iframe#reportFrame{width:100%;height:760px;border:0;background:#fff;display:block}
+  .cta-band{margin:28px 0 0;background:linear-gradient(135deg,#0f3d2b,#17694a);color:#fff;border-radius:var(--radius);padding:26px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+  .cta-band h3{margin:0 0 6px;font-size:22px;letter-spacing:-.02em;color:#fff}
+  .cta-band p{margin:0;color:#cfead9;font-size:14.5px;max-width:56ch}
+  .cta-band .price{display:flex;align-items:baseline;gap:8px}
+  .cta-band .price b{font-size:30px;letter-spacing:-.03em}
+  .cta-band .price s{color:#a9cdb8;font-size:15px}
+  /* sections */
+  section.block{padding:44px 0;border-top:1px solid var(--line)}
+  section.block h2{font-size:clamp(24px,3.4vw,32px);letter-spacing:-.025em;margin:0 0 10px}
+  section.block .sub{color:var(--soft);max-width:64ch;margin:0 0 24px}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h4{margin:0 0 6px;font-size:15.5px;letter-spacing:-.01em}
+  .card p{margin:0;font-size:13.5px;color:var(--soft)}
+  .card .tag{font-family:var(--mono);font-size:11.5px;color:var(--accent-dark);background:var(--accent-soft);padding:3px 8px;border-radius:999px;display:inline-block;margin-bottom:8px}
+  table.weights{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  table.weights th,table.weights td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}
+  table.weights th{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:#fbfbf8}
+  table.weights tr:last-child td{border-bottom:0}
+  table.weights td.pts{text-align:right;font-family:var(--mono)}
+  .limits{background:#fdf8ee;border:1px solid #efe2c8;border-radius:14px;padding:18px 20px}
+  .limits h4{margin:0 0 8px;font-size:15px}
+  .limits ul{margin:0;padding-left:18px;color:#6b5a33;font-size:13.5px}
+  .limits li{margin-bottom:5px}
+  details.faq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+  details.faq summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";color:var(--muted);font-weight:400}
+  details.faq[open] summary::after{content:"–"}
+  details.faq p{margin:10px 0 0;color:var(--soft);font-size:14px}
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:13px}
+  .foot-in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+  .foot-in a{color:var(--soft)}
+  .spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;display:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .loading .spinner{display:inline-block}
+  .error{display:none;margin-top:14px;background:#fdf1ef;border:1px solid #f0cec8;color:#8f2f24;border-radius:12px;padding:12px 14px;font-size:14px}
+  .skeleton{display:none;margin-top:20px;color:var(--soft);font-size:14px}
+  .auditing .skeleton{display:block}
+  @media (max-width:720px){
+    .hero{padding:36px 0 18px}
+    form.check{flex-direction:column}
+    .btn{width:100%}
+    .bar-row{grid-template-columns:1fr 60px;grid-template-areas:"label num" "track track";gap:6px 10px}
+    .bar-row .track{grid-area:track}
+    .bar-row .num{grid-area:num}
+    iframe#reportFrame{height:560px}
+    .panel{padding:18px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M18 40 L28 22 L36 34 L46 18" stroke="#7ee2a8" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span><b>GEO Audit OS</b><span>AI visibility, measured</span></span>
+    </a>
+    <a class="btn btn-dark btn-sm" href="https://tkekr.gumroad.com/l/geo-audit-os" target="_blank" rel="noopener">Get the OS — $99</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <span class="eyebrow">Free AI visibility check</span>
+    <h1>Your buyers ask ChatGPT. Does it answer with your name?</h1>
+    <p class="lede">Run a live technical audit of what AI answer engines can see. 32 checks across crawler access, llms.txt, structured data, entity clarity and citation readiness — scored 0–100, with the fixes that move the number.</p>
+
+    <form class="check" id="form" autocomplete="off">
+      <label class="field" for="domain">
+        <span class="scheme">https://</span>
+        <input id="domain" name="domain" type="text" inputmode="url" placeholder="yourdomain.com" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your domain">
+      </label>
+      <button class="btn btn-primary" id="run" type="submit">
+        <span class="spinner" aria-hidden="true"></span>
+        <span class="label">Run free audit</span>
+      </button>
+    </form>
+    <p class="hint"><span>No signup</span><span>No API key</span><span>About 10 seconds</span><span>Live fetch, not a cached score</span></p>
+    <p class="examples">Try:
+      <button type="button" data-example="stripe.com">stripe.com</button>
+      <button type="button" data-example="yourdomain.com">your own site</button>
+    </p>
+    <p class="error" id="error" role="alert"></p>
+    <p class="skeleton" id="skeleton">Fetching robots.txt, llms.txt, sitemap and the home page HTML the way an AI crawler would…</p>
+  </div>
+
+  <div class="wrap" id="result" aria-live="polite">
+    <div class="panel">
+      <div class="panel-head">
+        <div class="score-wrap">
+          <div class="ring" id="ring" style="--p:0"><i id="scoreNum">–</i></div>
+          <div class="score-copy">
+            <h2 id="grade">—</h2>
+            <p id="scoreLine">—</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="domain-chip" id="domainChip">—</span>
+          <span class="domain-chip" id="dateChip">—</span>
+        </div>
+      </div>
+
+      <div class="bars" id="bars"></div>
+
+      <div class="kpis" id="kpis"></div>
+
+      <h3 class="sec">What to fix first</h3>
+      <ol class="fixes" id="fixes"></ol>
+
+      <div class="report-tools">
+        <button class="btn btn-primary" id="printBtn" type="button">Print / Save PDF report</button>
+        <button class="btn btn-ghost" id="rerunBtn" type="button">Audit another site</button>
+        <span style="font-size:13px;color:var(--muted)">Full report below — print or save it, no branding removed.</span>
+      </div>
+
+      <div class="report-frame-wrap">
+        <iframe id="reportFrame" title="GEO audit report" sandbox="allow-same-origin allow-modals"></iframe>
+      </div>
+
+      <div class="cta-band">
+        <div>
+          <div class="price"><b>$99</b><s>$149</s><span style="font-size:13px;color:#bde0cb">launch price</span></div>
+          <h3>GEO Audit OS — the system behind this report</h3>
+          <p>White-label reports, 8 real sample audits, 12 niche question packs, a 48-hour delivery SOP, the full sales kit and a multi-engine batch auditor with your own API keys.</p>
+        </div>
+        <a class="btn btn-primary" href="https://tkekr.gumroad.com/l/geo-audit-os" target="_blank" rel="noopener">See what's inside</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>What the audit actually checks</h2>
+      <p class="sub">Five categories, 32 checks, 100 points. Every point comes from a file or tag we fetched from your live site — nothing is inferred from a model's opinion.</p>
+      <div class="grid">
+        <div class="card"><span class="tag">25 pts</span><h4>Crawler access</h4><p>robots.txt rules for GPTBot, ClaudeBot, PerplexityBot, Google-Extended, OAI-SearchBot, CCBot and Bingbot, plus the sitemap declaration.</p></div>
+        <div class="card"><span class="tag">10 pts</span><h4>llms.txt</h4><p>Whether /llms.txt exists, has a title, sections and links that tell an AI which pages to read and cite.</p></div>
+        <div class="card"><span class="tag">20 pts</span><h4>Structured data</h4><p>Parseable JSON-LD, an Organization or LocalBusiness with identity links, FAQ markup and supporting types.</p></div>
+        <div class="card"><span class="tag">20 pts</span><h4>Entity &amp; meta clarity</h4><p>Title, description, canonical, Open Graph, a single H1, brand consistency and an About page link.</p></div>
+        <div class="card"><span class="tag">25 pts</span><h4>Citation readiness</h4><p>Server-rendered text, question headings, lists and tables, dated updates, named authorship and internal links.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>What this tool is — and is not</h2>
+      <p class="sub">The fastest way to lose trust is to measure something and imply you measured something else. Here is the line.</p>
+      <div class="grid">
+        <div class="card"><h4>It is</h4><p>A technical readiness audit: exactly what a well-behaved crawler receives when it requests your robots.txt, llms.txt, sitemap and home page. Reproducible — run it twice, get the same number.</p></div>
+        <div class="card"><h4>It is not</h4><p>A ranking tracker. It does not call ChatGPT, Gemini, Perplexity or Claude, and it cannot tell you whether you were cited yesterday. The paid OS includes a batch auditor that queries those engines with your own API keys.</p></div>
+      </div>
+      <div class="limits" style="margin-top:14px">
+        <h4>Three limits to know before you quote this number to a client</h4>
+        <ul>
+          <li>The home page is a sample of the site. Deep pages score separately — the batch mode audits a list of URLs.</li>
+          <li>A 403 / “Invisible to AI” result can mean your CDN or WAF refused the crawler. Check the logs for the user agents in the report; that is a finding, not a bug.</li>
+          <li>Text that only appears after JavaScript is invisible to most AI crawlers. A low word count here means the served HTML is thin, not that the page is empty in a browser.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>How the score is weighted</h2>
+      <p class="sub">Weights follow impact on AI retrieval, not implementation effort.</p>
+      <table class="weights">
+        <thead><tr><th>Category</th><th>What it answers</th><th class="pts">Points</th></tr></thead>
+        <tbody>
+          <tr><td>AI crawler access</td><td>May the engines fetch you at all?</td><td class="pts">25</td></tr>
+          <tr><td>llms.txt</td><td>Do you tell them what to read?</td><td class="pts">10</td></tr>
+          <tr><td>Structured data</td><td>Can they resolve who you are?</td><td class="pts">20</td></tr>
+          <tr><td>Entity &amp; meta clarity</td><td>Is the entity unambiguous?</td><td class="pts">20</td></tr>
+          <tr><td>Citation readiness</td><td>Is the content quotable as an answer?</td><td class="pts">25</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Built for the people who sell this work</h2>
+      <p class="sub">If you run SEO or marketing for clients, the audit is not the product — the report and the follow-up are. The OS ships both.</p>
+      <div class="grid">
+        <div class="card"><h4>White-label reports</h4><p>Set your agency name and accent colour, re-render any saved audit, print to PDF. Eight real sample audits included for proposals.</p></div>
+        <div class="card"><h4>48-hour delivery SOP</h4><p>Payment to delivery in two days: intake, crawl, evidence capture, QA against a 24-point checklist, client walkthrough.</p></div>
+        <div class="card"><h4>Sales kit at $497–$1,500</h4><p>Three-touch cold email, discovery script, objection table, pricing, proposal/SOW and a monthly retainer report template.</p></div>
+        <div class="card"><h4>Multi-engine batch</h4><p>Query OpenAI, Gemini and Perplexity with 12 niche question packs, measure brand mentions and citations, export CSV.</p></div>
+      </div>
+      <div style="margin-top:18px"><a class="btn btn-primary" href="https://tkekr.gumroad.com/l/geo-audit-os" target="_blank" rel="noopener">GEO Audit OS — $99 launch price</a></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details class="faq"><summary>Is the free check really the same engine as the paid product?</summary><p>Yes. The paid OS ships this engine as a Node package plus a CLI. The free page runs it on a serverless function, so cross-origin fetching works without an API key. The paid version adds batch runs, white-labelling, PDF generation and the multi-engine query module.</p></details>
+      <details class="faq"><summary>Why did a big brand score badly?</summary><p>Usually because it blocks AI crawlers on purpose (news publishers often do), or because our datacenter IP is refused by its WAF. Both are shown explicitly in the report: a blocked bot is listed with the exact rule, and a refused fetch is stated with the HTTP status. A low score is not a judgement of the brand — it describes what a crawler receives.</p></details>
+      <details class="faq"><summary>Does adding llms.txt improve my rankings?</summary><p>There is no published evidence that llms.txt changes rankings, and we do not claim it does. What is documented is that AI crawlers can only use what they can fetch and parse; llms.txt is a low-cost way to state what you want read. We score it as a signal, not a promise.</p></details>
+      <details class="faq"><summary>Can I audit a client's site without asking them?</summary><p>The check fetches public files once, like any visitor. That is generally fine for a pre-sales assessment. Do not run the batch mode against a site at volume without permission, and never send a report that states model-level citation numbers you have not measured.</p></details>
+      <details class="faq"><summary>What do I get for $99?</summary><p>The full OS: audit engine + CLI, batch auditor, white-label report renderer, 8 sample PDFs, 12 niche question packs, SOP and QA checklist, sales kit, proposal/SOW, retainer report, llms.txt and JSON-LD generators, and client/KPI trackers. Launch price for the first 50 copies; $149 after.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© 2026 GEO Audit OS · Built by an SEO engineer, not a growth marketer.</span>
+    <span>
+      <a href="https://tkekr.gumroad.com/l/geo-audit-os" target="_blank" rel="noopener">Gumroad</a> ·
+      <a href="https://github.com/enekfl0820" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="mailto:tkekr32@gmail.com">Contact</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+const GUMROAD = 'https://tkekr.gumroad.com/l/geo-audit-os';
+const form = document.getElementById('form');
+const input = document.getElementById('domain');
+const runBtn = document.getElementById('run');
+const spinnerLabel = runBtn.querySelector('.label');
+const errorBox = document.getElementById('error');
+const skeleton = document.getElementById('skeleton');
+const result = document.getElementById('result');
+
+const state = { busy: false };
+
+function setBusy(on) {
+  state.busy = on;
+  runBtn.disabled = on;
+  runBtn.classList.toggle('loading', on);
+  spinnerLabel.textContent = on ? 'Auditing…' : 'Run free audit';
+  document.body.classList.toggle('auditing', on);
+}
+
+function colorFor(pct) {
+  return pct >= 80 ? '#16794f' : pct >= 55 ? '#b7791f' : '#b03a2e';
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+
+function render(data) {
+  document.getElementById('ring').style.setProperty('--p', data.score);
+  document.getElementById('scoreNum').textContent = data.score;
+  document.getElementById('grade').textContent = data.grade;
+  document.getElementById('scoreLine').textContent =
+    `${data.score} of 100 technical points · ${data.checks.pass} passed · ${data.checks.warn} partial · ${data.checks.fail} failed`;
+  document.getElementById('domainChip').textContent = data.domain;
+  document.getElementById('dateChip').textContent = new Date(data.fetchedAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+  document.getElementById('bars').innerHTML = data.categories.map((c) => `
+    <div class="bar-row">
+      <span class="label">${esc(c.label)}</span>
+      <span class="track"><i style="width:${c.pct}%;background:${colorFor(c.pct)}"></i></span>
+      <span class="num">${c.earned}/${c.max}</span>
+    </div>`).join('');
+
+  document.getElementById('kpis').innerHTML = [
+    ['Checks passed', data.checks.pass],
+    ['Partial', data.checks.warn],
+    ['Failed', data.checks.fail],
+    ['Top fixes', data.fixes.length],
+  ].map(([label, n]) => `<div class="kpi"><b>${n}</b><span>${label}</span></div>`).join('');
+
+  document.getElementById('fixes').innerHTML = data.fixes.map((f, i) => `
+    <li>
+      <span class="n">${i + 1}</span>
+      <span><b>${esc(f.label)}</b><span>${esc(f.fix)}</span></span>
+      <span class="pts">+${f.gap}</span>
+    </li>`).join('');
+
+  const frame = document.getElementById('reportFrame');
+  frame.srcdoc = data.reportHtml;
+
+  document.getElementById('printBtn').onclick = () => {
+    try { frame.contentWindow.focus(); frame.contentWindow.print(); }
+    catch (e) { window.open('', '_blank'); }
+  };
+
+  result.style.display = 'block';
+  result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function audit(domain) {
+  if (state.busy) return;
+  const value = String(domain || '').trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+  if (!value) { input.focus(); return; }
+  errorBox.style.display = 'none';
+  result.style.display = 'none';
+  setBusy(true);
+  try {
+    const res = await fetch('/api/audit?domain=' + encodeURIComponent(value));
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || 'Audit failed. Try another domain.');
+    render(data);
+    history.replaceState(null, '', '?domain=' + encodeURIComponent(data.domain));
+  } catch (err) {
+    errorBox.textContent = err.message;
+    errorBox.style.display = 'block';
+  } finally {
+    setBusy(false);
+  }
+}
+
+form.addEventListener('submit', (e) => { e.preventDefault(); audit(input.value); });
+document.querySelectorAll('[data-example]').forEach((b) => {
+  b.addEventListener('click', () => { input.value = b.dataset.example; audit(b.dataset.example); });
+});
+document.getElementById('rerunBtn').onclick = () => {
+  result.style.display = 'none';
+  input.value = '';
+  input.focus();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+const params = new URLSearchParams(location.search);
+if (params.get('domain')) {
+  input.value = params.get('domain');
+  audit(params.get('domain'));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "geo-audit-os-checker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Free AI visibility (GEO) checker — live demo of the GEO Audit OS engine",
+  "engines": { "node": ">=20" }
+}
