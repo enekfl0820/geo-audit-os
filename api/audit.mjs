@@ -29,7 +29,13 @@ function rateLimited(ip) {
 }
 
 function isPrivateTarget(host) {
-  const h = String(host || '').toLowerCase().replace(/^www\./, '');
+  // Strip an explicit port and IPv6 brackets so "localhost:3000" or
+  // "169.254.169.254:80" cannot slip past the checks below.
+  const h = String(host || '')
+    .toLowerCase()
+    .replace(/^www\./, '')
+    .replace(/^\[(.+)\]$/, '$1')
+    .replace(/:\d+$/, '');
   if (h === 'localhost' || h.endsWith('.local') || h.endsWith('.internal')) return true;
   const ip = h.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
   if (ip) {
