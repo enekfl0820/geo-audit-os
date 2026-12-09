@@ -4,8 +4,8 @@ A live technical AI-visibility (GEO) audit you can run on any domain.
 This repository is the free checker that demos the engine shipped in **GEO Audit OS**:
 <https://tkekr.gumroad.com/l/geo-audit-os>
 
-- **Live page:** https://geo-audit-os.vercel.app
-- **API:** `GET /api/audit?domain=example.com`
+- **Live page:** https://review-reply-studio-liard.vercel.app/geo-check.html
+- **API:** `GET https://review-reply-studio-liard.vercel.app/api/geo-audit?domain=example.com`
 
 ## What it measures
 
